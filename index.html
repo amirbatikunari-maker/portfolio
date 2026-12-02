@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>조준원 포트폴리오</title>
-<meta name="description" content="데이터센터 설비 운영 엔지니어 조준원. 수냉식 서버룸, 프리쿨링 냉방, 자동제어 운영 9년.">
+<meta name="description" content="데이터센터 기계설비 운영 엔지니어 조준원. 운영 기준 수립, 점검과 장애 예방, 법정 점검 대응 9년.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -119,6 +119,35 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cert-dlg .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 0 8px;color:#fff;font:500 13px/1.3 var(--sans)}
 .cert-dlg .bar button{font:500 13px/1 var(--sans);color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:3px;padding:7px 12px;cursor:pointer}
 @media print{.cert-btn,.cert-dlg{display:none!important}}
+/* PDF 장수 맞추기: make-pdf.mjs 가 2장 넘으면 html 에 fit1(.opt·.opt2 빼기) → fit2(.key 아닌 프로젝트 빼기) → fit3(글자 줄이기) 차례로 붙임 */
+@media print{
+  html.fit1 .opt,html.fit2 .opt,html.fit3 .opt{display:none}
+  html.fit1 .opt2,html.fit2 .opt2,html.fit3 .opt2{display:none}
+  html.fit2 .proj>.row:not(.key),html.fit3 .proj>.row:not(.key){display:none}
+  html.fit3 body{font-size:9.2pt;line-height:1.45}
+  html.fit3 section{margin-top:13px}
+  html.fit3 h2{margin-bottom:8px;padding-bottom:4px}
+  html.fit3 .plate{margin-top:14px}
+  html.fit3 .plate div{padding:6px 12px}
+  html.fit3 .lead{margin-top:8px}
+  html.fit3 li{margin:1px 0}
+  html.fit3 .fit-t td{padding:3px 0}
+  html.fit3 td{padding:3px 0}
+  html.fit3 .proj{gap:9px}
+  html.fit3 dl{margin-top:5px;gap:2px 12px}
+  html.fit3 .stack{gap:9px}
+  html.fit3 .head{gap:20px}
+  html.fit3 .photo{width:96px}
+  html.fit3 .head{grid-template-columns:96px minmax(0,1fr)}
+  html.fit3 .fit{break-inside:auto}
+  html.fit3 h1{font-size:18pt}
+  html.fit3 h3{font-size:10.5pt}
+  html.fit3 .sub,html.fit3 .contact,html.fit3 .contact span,html.fit3 .text{font-size:9pt}
+  html.fit3 table,html.fit3 .fit-t td{font-size:9pt}
+  html.fit3 .side,html.fit3 td.d,html.fit3 .kind,html.fit3 dt{font-size:8.3pt}
+  html.fit3 .plate strong{font-size:9.6pt}
+  html.fit3 .plate small{font-size:8pt}
+}
 </style>
 </head>
 <body>
@@ -128,8 +157,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <img class="photo" src="photo.jpg" alt="조준원 증명사진" width="120" height="160">
     <div>
       <h1>조준원</h1>
-      <p class="role">데이터센터 설비 운영 엔지니어, 기계·자동제어·전기</p>
-      <p class="lead">9년 동안 대형 R&amp;D 캠퍼스와 하이퍼스케일 데이터센터의 기계, 자동제어 설비를 운영했습니다. 지금은 카카오 데이터센터 안산에서 D2C 수냉식 서버룸(CDU)과 프리쿨링 냉동기 500RT 16대, CRAH, FWU 냉방 설비를 운영하고, 수변전·UPS·발전기 운영 관리도 함께 맡고 있습니다.</p>
+      <p class="role">데이터센터 기계설비 운영 엔지니어, 운영 기준·점검·장애 예방</p>
+      <p class="lead">9년 동안 대형 R&amp;D 캠퍼스와 40MW급 데이터센터의 기계설비를 운영했습니다. 카카오 데이터센터 안산에는 준공 직후 들어가 냉동기, CRAH, 수냉식 설비(CDU)의 운영 기준을 만들었고, 지금은 책임 기계설비유지관리자로 점검 계획과 법정 점검을 맡고 있습니다. 수변전·UPS·발전기 운영 관리도 같이 하고 있어서 냉방 문제가 전원 쪽과 엮일 때도 함께 봅니다.</p>
       <p class="contact">
         <span><b>전화</b>010-4900-8196</span>
         <span><b>메일</b>plan8196@naver.com</span>
@@ -141,14 +170,15 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <div><small>설비 운영 경력</small><strong>9년</strong></div>
     <div><small>현재 현장</small><strong>카카오 데이터센터 안산<br>40MW급, 서버 12만 대</strong></div>
     <div><small>이전 현장</small><strong>삼성전자 서울R&amp;D캠퍼스<br>약 10만 평, 6개 동</strong></div>
-    <div><small>보유 자격</small><strong>기계설비유지관리자 고급, 선임 중<br>정보통신 유지관리자 중급</strong></div>
+    <div><small>보유 자격</small><strong>건축설비기사, 산업안전기사<br>기계설비유지관리자 고급, 선임 중</strong></div>
   </div>
 
   <section>
     <h2>대표 경험</h2>
     <ul>
-      <li><b>GPU 상면 커미셔닝</b> — 단계 부하 시험으로 모든 단계에서 말단 상면 28℃ 이내를 확인하고, 그 결과를 운영 기준으로 등록</li>
-      <li><b>냉동기 하자 입증과 무중단 교체</b> — 같은 조건 비교 데이터로 열교환기 하자를 입증하고, 운영 중 무중단 교체 뒤 전 구간 냉수 ΔT 5℃ 이상 확인</li>
+      <li>겉으로는 정상이던 냉동기를 같은 부하의 다른 호기와 냉수 ΔT, 차압으로 비교해 열교환기 손상을 입증했고, 운영 중 무중단 교체 뒤 전 구간 ΔT 5℃ 이상을 확인했습니다.</li>
+      <li>GPU 신규 상면을 부하 단계별로 시험해 말단 상면 28℃ 이내를 확인하고, 확인한 급기 상한과 최소풍량을 운영 기준값으로 등록했습니다.</li>
+      <li>UPS 한 라인 셧다운을 복구한 뒤 원인과 복구 순서를 EOP와 장애 시나리오 훈련에 넣었습니다.</li>
     </ul>
   </section>
 
@@ -161,18 +191,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
           <h3>에스앤아이코퍼레이션 선임</h3>
           <p class="sub">카카오 데이터센터 안산, 40MW급, 서버 12만 대·랙 4,000개 규모</p>
           <ul>
-            <li>준공 직후 투입, 기계·자동제어·통신 인프라 운영 담당, 전기 설비 운영 관리, 기계설비유지관리자(고급) 현장 선임</li>
-            <li>D2C 수냉식 서버룸 구축(기계, 자동제어 부문)과 CDU 등 수냉식 설비 운영 기준 수립, 운영 관리</li>
-            <li>프리쿨링 냉동기(500RT 16대), CRAH, FWU 운영과 유지보수 관리, 수냉식 CRAH 코일 성능 저하 진단과 교체</li>
-            <li>수변전·UPS·발전기 운영 관리(전기안전관리자와 협업): 한전 정기점검 수검 입회(CTTS, ALTS), VCB 인출·CT 교체 작업 관리 감독, 보호계전기 협조 검토, 디젤 발전기 실부하·무부하 운전 관리</li>
-            <li>As-built 도면(CAD)과 현장 세팅값 대조로 시공 리스크 선별</li>
-            <li>기계·통신·소방 SOP/EOP/MOP 제정과 개정(공종별 분담), 장비 이력카드 DB화</li>
-            <li>DCIM, BEMS 데이터로 냉방 부하 조정과 PUE 관리, DCIM 포인트·알람 리스트·스케줄 관리</li>
-            <li>입주 고객 랙 전력 용량 관리와 전원 증설 요청 대응, 컨테인먼트 쿨존 온도 관리</li>
-            <li>장애 초동 대응: 전 공종 크리티컬 알람 초동 대응, 원인 분석 결과를 SOP/EOP 개정에 반영</li>
-            <li>정보통신 유지관리자 업무: MMR실, IDF실, TPS실과 통신 장비 관리</li>
-            <li>과기정통부 통신재난관리 의무대상 수검(UPS, 배터리, 소방), ISMS-P 수검 물리 보안 대응, 통신·기계설비 법정 점검</li>
-            <li>작업계획서(MOP) 작성과 검토: 계통 A/B를 나눈 전기실 단말 작업 등 운영 중 작업의 사전 확인·중단 조건·복귀 순서</li>
+            <li>준공 직후 투입, 기계·자동제어·통신 설비 운영, 2026.09 책임 기계설비유지관리자 선임</li>
+            <li>프리쿨링 냉동기(500RT 16대), CRAH, FWU 운영과 점검 계획, 이상 징후 분석(같은 부하 호기 비교, 실측)</li>
+            <li>D2C 수냉식 서버룸 구축(기계·자동제어 부문)과 CDU 등 수냉식 설비 운영 기준 수립</li>
+            <li>운영 중 작업 MOP 작성·검토(계통 A/B 분리, 중단 조건, 복귀 순서), 기계·통신·소방 SOP/EOP/MOP 제정과 개정</li>
+            <li>한전 정기점검, 전기안전공사 진단, 통신재난관리 의무대상 수검, ISMS-P 물리 보안 대응, 기계·통신설비 법정 점검</li>
+            <li>수변전·UPS·발전기 운영 관리(전기안전관리자와 협업), 장애 초동 대응과 원인 분석</li>
+            <li>DCIM·BEMS 데이터로 냉방 부하 조정과 PUE 관리, 준공 하자 7,704건 대장 관리(완료율 98.7%)</li>
           </ul>
         </div>
       </div>
@@ -182,36 +207,72 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
           <h3>에스원 주임</h3>
           <p class="sub">삼성전자 서울R&amp;D캠퍼스, 연면적 약 10만 평, 6개 동</p>
           <ul>
-            <li>신규 사업장 오픈 초기부터 기계설비 운영 기준 수립</li>
-            <li>흡수식·터보 냉동기, 노통연관·관류 보일러 등 열원 설비 30여 종과 공조기 145대 자동제어(BAS) 운영</li>
-            <li>유지보수 공사 입찰, 준공검사, 정산</li>
-            <li>기계설비 성능점검 제도 구축과 구청 인허가</li>
-            <li>설비 장애 초기 대응: 화재, 정전, 냉방 장애 대응, 정전작업 때 사내 서버룸 공조·전력 밀착 관리</li>
-            <li>Pro-3M 위험성평가, MSDS, 대기·수질 법정 서류 관리</li>
+            <li>신규 사업장 오픈 초기부터 기계설비 PM·FM 기준과 열원 설비 운전 기준 수립</li>
+            <li>흡수식·터보 냉동기, 보일러 등 열원 설비와 공조기 145대 자동제어(BAS) 운영</li>
+            <li>유지보수·수선 공사 업체 선정, RFP 작성, 입찰, 준공검사, 업체 평가, ERP 정산</li>
+            <li>기계설비 성능점검 제도 구축과 구청 인허가, 위험성평가·MSDS·대기/수질 법정 서류 관리</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="fit">
+    <h2>우리FIS 데이터센터 기계설비관리 업무와 제 경험</h2>
+    <table class="fit-t">
+      <tr><td>기계·전기·소방 설비 운영과 유지보수 기준 수립</td><td>R&amp;D 캠퍼스 오픈 초기 PM·FM 기준, 안산 센터 CDU 운영 기준, GPU 상면 시험값을 운영 기준값으로 등록, 기계설비 성능점검 제도 구축</td></tr>
+      <tr><td>점검 계획, 이상 징후 분석, 장애 대응</td><td>냉동기 열교환기 손상을 호기 비교 데이터로 입증, CRAH 코일 성능 저하를 실측으로 진단, 크리티컬 알람 초동 대응, UPS 라인 셧다운 복구</td></tr>
+      <tr><td>신설·증설·교체 사업의 기술·투자 검토</td><td>운영 중 냉동기 무중단 교체와 L2~L4 성능 검증, D2C 수냉식 서버룸 구축, 공조기 인버터 개선 RFP(원인 → 요구사항 → 입찰·준공·정산), 랙 전원 증설 대응</td></tr>
+      <tr><td>법정 점검, 대내외 감사·점검 대응</td><td>책임 기계설비유지관리자, 한전 정기점검·전기안전공사 진단 수검, 통신재난관리 의무대상 수검, ISMS-P 물리 보안 증적 대응</td></tr>
+      <tr><td>운영 매뉴얼과 절차서 제·개정</td><td>기계·통신·소방 SOP/EOP/MOP 공종별 제정과 개정, 장애 원인 분석 결과로 절차 개정, 장비 이력카드 DB화</td></tr>
+      <tr><td>운영 인력 교육·훈련</td><td>장애 시나리오 훈련에 실제 장애 복구 순서 반영, 발전기 실부하 운전 전 단계별 순서 교육</td></tr>
+      <tr><td>운영 데이터 분석과 보고서</td><td>DCIM·BEMS 데이터로 냉방 부하·PUE 관리, 하자 입증 비교 자료, 실부하 운전 단계별 보고</td></tr>
+      <tr><td>자격과 도구</td><td>건축설비기사, 산업안전기사, 기계설계산업기사, 사무자동화산업기사, AutoCAD(As-built 도면 대조·개정), Claude·Gemini API로 업무 도구 직접 제작</td></tr>
+    </table>
+  </section>
+
   <section class="projects">
     <h2>주요 프로젝트</h2>
     <div class="proj">
 
-      <div class="row">
-        <span class="kind">수냉식</span>
+      <div class="row key">
+        <span class="kind">운영 기준</span>
         <div>
-          <h3>D2C 수냉식 서버룸 구축과 운영</h3>
+          <h3>신축 센터 운영 기준 정비</h3>
           <dl>
-            <dt>상황</dt><dd>운영 중인 센터에 D2C 수냉식 서버룸을 새로 들였습니다.</dd>
-            <dt>한 일</dt><dd>기계와 자동제어 부문을 맡아 설치 공사 감독과 검수, 자동제어 연동, 시운전과 커미셔닝(L3 기능·L4 열부하 시험)에 참여했습니다. 이 과정에서 커미셔닝 업체와 장비 납품 업체를 관리했습니다.</dd>
-            <dt>결과</dt><dd>열부하 시험(물 약 80 : 공기 약 20)으로 수냉·공랭 몫을 확인하고, CDU 등 수냉식 설비 운영 기준을 수립했습니다. 지금은 운영 관리를 맡고 있습니다.</dd>
+            <dt>상황</dt><dd>오픈 초기라 도면과 현장 설정이 다른 곳이 있었고, 절차서도 작성자마다 형식이 달랐습니다.</dd>
+            <dt>한 일</dt><dd>As-built 도면(CAD)과 현장 세팅값을 대조해 시공 리스크를 골라냈습니다. 기계·통신·소방 SOP/EOP/MOP를 공종별로 나눠 새로 만들고 고쳤으며, 장비 이력카드를 DB로 정리했습니다.</dd>
+            <dt>결과</dt><dd>근무자가 같은 기준으로 점검하고 대응하는 체계</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row key">
+        <span class="kind">이상 징후</span>
+        <div>
+          <h3>냉동기 열교환기 하자 입증</h3>
+          <dl>
+            <dt>상황</dt><dd>시공사는 준공 시운전 때 정상이었다며 하자가 아니라고 했습니다.</dd>
+            <dt>한 일</dt><dd>같은 부하에서 다른 호기와 냉수 ΔT, 열교환기 차압을 실측해 비교 자료를 만들고 분해 점검을 요청했습니다.</dd>
+            <dt>결과</dt><dd>열교환기 손상(용접 슬래그)을 확인해 하자로 처리, 냉동기 교체로 연결</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row key">
+        <span class="kind">교체 사업</span>
+        <div>
+          <h3>프리쿨링 냉동기 무중단 교체와 성능 검증</h3>
+          <dl>
+            <dt>상황</dt><dd>하자로 확인된 냉동기 한 대를 운영 중에 신품으로 통째 교체했습니다(크레인 반출·반입).</dd>
+            <dt>한 일</dt><dd>다른 호기로 부하를 넘기는 무중단 절차를 세우고, 설치·기능·성능 단계(L2~L4) 커미셔닝으로 부하 단계별 성능을 검증했습니다. 벤더와 함께 기존 냉동기와의 병렬 운전을 맞췄습니다.</dd>
+            <dt>결과</dt><dd>전 부하 구간 냉수 ΔT 5℃ 이상</dd>
           </dl>
         </div>
       </div>
 
       <div class="row">
-        <span class="kind">커미셔닝</span>
+        <span class="kind">운영 기준</span>
         <div>
           <h3>GPU 신규 상면 커미셔닝</h3>
           <dl>
@@ -223,78 +284,18 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       </div>
 
       <div class="row">
-        <span class="kind">하자 관리</span>
+        <span class="kind">신설</span>
         <div>
-          <h3>냉동기 열교환기 하자 입증</h3>
+          <h3>D2C 수냉식 서버룸 구축과 운영</h3>
           <dl>
-            <dt>상황</dt><dd>시공사는 준공 시운전 때 정상이었다며 하자가 아니라고 했습니다.</dd>
-            <dt>한 일</dt><dd>같은 부하에서 다른 호기와 냉수 ΔT, 열교환기 차압을 실측해 비교 자료를 만들고 분해 점검을 요청했습니다.</dd>
-            <dt>결과</dt><dd>열교환기 손상(용접 슬래그)을 확인하고 하자로 처리, 이어서 냉동기 무중단 교체로 연결</dd>
+            <dt>상황</dt><dd>운영 중인 센터에 D2C 수냉식 서버룸을 새로 들였습니다.</dd>
+            <dt>한 일</dt><dd>기계와 자동제어 부문을 맡아 설치 공사 감독과 검수, 자동제어 연동, 시운전과 커미셔닝(L3 기능·L4 열부하 시험)에 참여하고, 커미셔닝 업체와 장비 납품 업체를 관리했습니다.</dd>
+            <dt>결과</dt><dd>열부하 시험(물 약 80 : 공기 약 20)으로 수냉·공랭 몫을 확인하고 CDU 등 수냉식 설비 운영 기준을 수립</dd>
           </dl>
         </div>
       </div>
 
-      <div class="row">
-        <span class="kind">커미셔닝</span>
-        <div>
-          <h3>프리쿨링 냉동기 교체 커미셔닝</h3>
-          <dl>
-            <dt>상황</dt><dd>하자로 확인된 냉동기 한 대를 운영 중에 신품으로 통째 교체했습니다(크레인 반출·반입).</dd>
-            <dt>한 일</dt><dd>다른 호기로 부하를 넘기는 무중단 절차를 세우고, 설치·기능·성능 단계(L2~L4) 커미셔닝으로 부하 단계별 성능을 검증했습니다. 벤더와 함께 기존 냉동기와의 병렬 운전을 맞췄습니다.</dd>
-            <dt>결과</dt><dd>전 부하 구간 냉수 ΔT 5℃ 이상</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
-        <span class="kind">설비 진단</span>
-        <div>
-          <h3>전기실 수냉식 CRAH 코일 성능 저하 진단</h3>
-          <dl>
-            <dt>상황</dt><dd>전기실 2층 수냉식 항온항습기(CRAH)의 토출온도가 설정값까지 내려가지 않았습니다.</dd>
-            <dt>한 일</dt><dd>덕트 측정구에 온도계를 넣어 토출 공기 온도를 실측하고, 토출온도 트렌드와 비교해 코일 열교환 성능 저하로 판단했습니다. 판단에 따라 코일 교체를 진행했습니다.</dd>
-            <dt>결과</dt><dd>떼어 낸 코일에서 U밴드 막힘을 확인해 원인을 입증</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
-        <span class="kind">전력</span>
-        <div>
-          <h3>수변전·UPS·발전기 운영 관리</h3>
-          <dl>
-            <dt>역할</dt><dd>전기 설비 운영 관리를 함께 맡아 전기안전관리자와 협업했습니다. 전기기사는 필기에 합격했고 2027년 1월 최종 취득 예정입니다.</dd>
-            <dt>수변전</dt><dd>한전 정기점검(CTTS, ALTS) 수검에 입회하고, VCB 인출·CT 교체 작업을 관리 감독했습니다. 한전 패드변압기 상태도 관리했습니다.</dd>
-            <dt>진단</dt><dd>전기안전공사 안전진단과 직무고시 점검을 수검했습니다. 누설전류·피뢰기 누설전류, 열화상, 전원품질 측정 결과를 검토해 이력을 관리하고, 보호계전기 협조(Relay Coordination)와 발전기실 계전기 시험 결과를 확인했습니다.</dd>
-            <dt>UPS</dt><dd>온라인 UPS와 리튬이온 배터리 정기점검을 관리하고, 디젤 비상발전기 실부하·무부하 운전을 관리했습니다.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
-        <span class="kind">전력</span>
-        <div>
-          <h3>발전기 실부하 운전(계통 변경) 감시와 보고</h3>
-          <dl>
-            <dt>상황</dt><dd>한전 선로 절체와 계통 변경을 위해 발전기 실부하 운전을 했습니다.</dd>
-            <dt>한 일</dt><dd>차단기와 절체 스위치 조작은 전기 담당, 발전기 기동·정지는 발전기 담당이 맡았고, 저는 종합상황실에서 자동제어·DCIM으로 계통 절체 상태, 경유 사용량, 냉동기 상태, 부하 영향을 확인하며 단계별로 보고했습니다. 교육으로 순서를 먼저 맞춘 뒤 실제 운전을 진행했습니다.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
-        <span class="kind">작업 관리</span>
-        <div>
-          <h3>작업계획서(MOP) — 계통 A/B를 나눈 전기실 단말 작업</h3>
-          <dl>
-            <dt>상황</dt><dd>수냉식 서버룸 공사로 전기실 배전반 단말 작업이 필요했습니다.</dd>
-            <dt>한 일</dt><dd>DC 표준 작업계획서로 MOP를 작성했습니다. 계통 A와 B를 오전·오후로 나눠 메인 차단기를 한쪽씩 내리고, 그동안 냉동기(내장 ATS)·펌프·조작전원(STS)이 반대 전원으로 운전되는지 미리 확인했습니다. 단계별 작업자·확인자, 중단 조건, 재투입 순서를 단계 표로 정리했고, 차단기 조작은 전기 담당이 했습니다.</dd>
-            <dt>결과</dt><dd>한 계통은 언제나 살아 있는 상태로 작업을 마치는 절차</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
+      <div class="row key">
         <span class="kind">장애 대응</span>
         <div>
           <h3>UPS 라인 셧다운 복구와 재발 방지</h3>
@@ -307,71 +308,82 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       </div>
 
       <div class="row">
-        <span class="kind">운영 표준</span>
+        <span class="kind">절차서</span>
         <div>
-          <h3>신축 센터 운영 기준 정비</h3>
+          <h3>작업계획서(MOP): 계통 A/B를 나눈 전기실 단말 작업</h3>
           <dl>
-            <dt>상황</dt><dd>오픈 초기라 도면과 현장 설정이 다른 곳이 있었고, 절차서도 작성자마다 형식이 달랐습니다.</dd>
-            <dt>한 일</dt><dd>As-built 도면(CAD)과 현장 세팅값을 대조해 시공 리스크를 골라냈습니다. 기계·통신·소방 SOP/EOP/MOP를 공종별로 나눠 새로 만들고 고쳤으며, 장비 이력카드를 DB로 정리했습니다.</dd>
-            <dt>결과</dt><dd>근무자가 같은 기준으로 점검하고 대응하는 체계</dd>
+            <dt>상황</dt><dd>수냉식 서버룸 공사로 전기실 배전반 단말 작업이 필요했습니다.</dd>
+            <dt>한 일</dt><dd>계통 A와 B를 오전·오후로 나눠 메인 차단기를 한쪽씩 내리고, 그동안 냉동기(내장 ATS)·펌프·조작전원(STS)이 반대 전원으로 운전되는지 미리 확인했습니다. 단계별 작업자·확인자, 중단 조건, 재투입 순서를 단계 표로 정리했고, 차단기 조작은 전기 담당이 했습니다.</dd>
+            <dt>결과</dt><dd>한 계통은 언제나 살아 있는 상태로 작업을 마치는 절차</dd>
           </dl>
         </div>
       </div>
 
       <div class="row">
-        <span class="kind">에너지</span>
+        <span class="kind">기술 검토</span>
         <div>
-          <h3>냉방 부하 조정과 PUE 관리</h3>
+          <h3>유지보수 공사 RFP부터 정산까지</h3>
           <dl>
-            <dt>한 일</dt><dd>DCIM과 BEMS 데이터로 상면 부하와 냉방 설비 운전 상태를 보고, 냉동기와 공조기 운전을 부하에 맞게 조정했습니다.</dd>
-            <dt>지금</dt><dd>PUE 추이를 관리하며 프리쿨링 운전 구간을 챙기고 있습니다.</dd>
+            <dt>한 일</dt><dd>냉동기, 공조기 등 유지보수와 수선 공사의 업체 선정, 입찰, 착공, 준공검사, 업체 평가를 맡았습니다.</dd>
+            <dt>RFP</dt><dd>공조기 인버터 탄화 건에서 원인(고조파로 인한 커패시터 열화)을 요구사항(고조파 필터 내장 등)과 시험·검수 조건으로 바꿔 RFP를 쓰고, 업체 3곳 현장 설명회와 실사를 거쳐 입찰했습니다.</dd>
+            <dt>정산</dt><dd>ERP로 발주, 검수, 자재 정산까지 처리했습니다.</dd>
           </dl>
         </div>
       </div>
 
       <div class="row">
-        <span class="kind">정보통신</span>
-        <div>
-          <h3>정보통신 설비 유지관리와 DCIM 관리</h3>
-          <dl>
-            <dt>한 일</dt><dd>정보통신 유지관리자 업무를 맡아 MMR실, IDF실, TPS실과 통신 장비를 관리했습니다.</dd>
-            <dt>DCIM</dt><dd>DCIM 포인트와 알람 리스트, 운전 스케줄, 운영 기준을 관리했습니다.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <div class="row">
-        <span class="kind">인증 대응</span>
+        <span class="kind">점검 대응</span>
         <div>
           <h3>통신재난관리 의무대상 수검과 ISMS-P 대응</h3>
           <dl>
-            <dt>상황</dt><dd>과기정통부 지정 통신재난관리 의무대상으로 정기 점검을 받습니다.</dd>
-            <dt>한 일</dt><dd>UPS, 배터리실, 소방 점검 항목별로 증빙을 준비하고 현장을 정비해 수검에 대응했습니다.</dd>
-            <dt>ISMS-P</dt><dd>수검 때 물리 보안 쪽을 맡아 보호구역 출입 통제·출입 기록, 전원·공조·소방 보호설비 점검·시험 기록을 증적으로 내고 현장 실사에 대응했습니다.</dd>
+            <dt>한 일</dt><dd>과기정통부 지정 통신재난관리 의무대상 정기 점검에서 UPS, 배터리실, 소방 항목별 증빙을 준비하고 현장을 정비했습니다.</dd>
+            <dt>ISMS-P</dt><dd>물리 보안 쪽을 맡아 보호구역 출입 통제·출입 기록, 전원·공조·소방 보호설비 점검·시험 기록을 증적으로 내고 현장 실사에 대응했습니다.</dd>
           </dl>
         </div>
       </div>
 
-      <div class="row">
-        <span class="kind">자동제어</span>
+      <div class="row opt">
+        <span class="kind">이상 징후</span>
         <div>
-          <h3>R&amp;D 캠퍼스 오픈 초기 운영 기준 수립</h3>
+          <h3>전기실 수냉식 CRAH 코일 성능 저하 진단</h3>
           <dl>
-            <dt>한 일</dt><dd>냉동기, 보일러 등 열원 설비 30여 종의 운전 기준을 정리하고, 삼성SDS 자동제어 시스템으로 공조기 145대를 운영했습니다.</dd>
+            <dt>상황</dt><dd>전기실 수냉식 항온항습기(CRAH)의 토출온도가 설정값까지 내려가지 않았습니다.</dd>
+            <dt>한 일</dt><dd>덕트 측정구에 온도계를 넣어 토출 공기 온도를 실측하고, 토출온도 트렌드와 비교해 코일 열교환 성능 저하로 판단해 교체를 진행했습니다.</dd>
+            <dt>결과</dt><dd>떼어 낸 코일에서 U밴드 막힘을 확인해 원인을 입증</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row opt">
+        <span class="kind">법정 점검</span>
+        <div>
+          <h3>R&amp;D 캠퍼스 운영 기준과 성능점검 제도</h3>
+          <dl>
+            <dt>한 일</dt><dd>냉동기, 보일러 등 열원 설비의 운전 기준을 정리하고, 삼성SDS 자동제어 시스템으로 공조기 145대를 운영했습니다.</dd>
             <dt>개선</dt><dd>엔탈피 기반 공조 로직과 동절기 스팀 밸브 PID, 외기 보상 스케줄을 조정해 에너지 비용을 줄였습니다.</dd>
             <dt>제도</dt><dd>기계설비 성능점검 제도를 현장에 구축하고 구청 인허가를 진행했습니다.</dd>
           </dl>
         </div>
       </div>
 
-      <div class="row">
-        <span class="kind">공사 관리</span>
+      <div class="row opt">
+        <span class="kind">전력</span>
         <div>
-          <h3>유지보수 공사 발주부터 정산까지</h3>
+          <h3>수변전·UPS·발전기 운영 관리</h3>
           <dl>
-            <dt>한 일</dt><dd>냉동기, 공조기 등 유지보수와 수선 공사의 업체 선정, 입찰, 착공, 준공검사, 업체 평가를 맡았습니다.</dd>
-            <dt>RFP</dt><dd>공조기 인버터 탄화 건에서 원인(고조파로 인한 커패시터 열화)을 요구사항(고조파 필터 내장 등)과 시험·검수 조건으로 바꿔 RFP를 쓰고, 업체 3곳 현장 설명회와 실사를 거쳐 입찰했습니다.</dd>
-            <dt>정산</dt><dd>ERP로 발주, 검수, 자재 정산까지 비용 집행 전 과정을 처리했습니다.</dd>
+            <dt>수변전</dt><dd>전기안전관리자와 협업해 한전 정기점검(CTTS, ALTS) 수검에 입회하고, VCB 인출·CT 교체 작업을 관리 감독했습니다.</dd>
+            <dt>진단</dt><dd>전기안전공사 안전진단과 직무고시 점검을 수검하고, 누설전류·열화상·전원품질 측정 결과와 보호계전기 협조 검토 결과를 이력으로 관리했습니다.</dd>
+            <dt>발전기</dt><dd>한전 선로 절체를 위한 실부하 운전 때 종합상황실에서 계통 절체 상태, 경유 사용량, 냉동기 상태를 확인하며 단계별로 보고했습니다.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row opt">
+        <span class="kind">데이터</span>
+        <div>
+          <h3>냉방 부하 조정과 PUE 관리</h3>
+          <dl>
+            <dt>한 일</dt><dd>DCIM과 BEMS 데이터로 상면 부하와 냉방 설비 운전 상태를 보고 냉동기와 공조기 운전을 부하에 맞게 조정하며, PUE 추이와 프리쿨링 운전 구간을 관리합니다. DCIM 포인트와 알람 리스트, 운전 스케줄도 관리합니다.</dd>
           </dl>
         </div>
       </div>
@@ -379,33 +391,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </div>
   </section>
 
-  <section class="fit">
-    <h2>포항 데이터센터 운영 업무와 제 경험</h2>
-    <table class="fit-t">
-      <tr><td>포항 현장 상주, 비상 시 현장 대응</td><td>포항 출신, 가족과 이주 예정, 상주와 비상 출동 가능</td></tr>
-      <tr><td>전력(수변전·UPS·발전기) 운영과 정기 점검</td><td>한전 정기점검 수검, VCB·CT 작업 관리 감독, 보호계전기 협조 검토, 안전진단·직무고시 수검, UPS·리튬이온 배터리 관리, 디젤 발전기 실부하·무부하 운전 관리</td></tr>
-      <tr><td>냉방(냉동기·공조·CDU) 운영과 정기 점검</td><td>프리쿨링 냉동기 500RT 16대, CRAH, FWU, D2C 수냉식 설비(CDU) 운영 관리, 수냉식 CRAH 코일 성능 저하 진단</td></tr>
-      <tr><td>기계설비 자동제어(DCIM, FMS) 운영</td><td>삼성SDS 자동제어(BAS) 6년, 카카오 안산 DCIM 포인트, 알람 리스트, 스케줄, 운영 기준 관리</td></tr>
-      <tr><td>장애 초동 대응과 재발 방지</td><td>전 공종 크리티컬 알람 초동 대응, UPS 라인 셧다운 복구 후 원인 분석과 SOP/EOP·훈련 반영, 운영 중 작업 MOP(사전 확인·중단 조건·복귀 순서)</td></tr>
-      <tr><td>상면, 전력 용량 관리와 PUE 개선</td><td>입주 고객 랙 전력 용량 관리와 전원 증설 대응, 컨테인먼트 쿨존 관리, GPU 신규 상면 커미셔닝, PUE 관리</td></tr>
-      <tr><td>협력사 관리, 공사 발주와 정산</td><td>입찰부터 ERP 정산까지 직접 처리, D2C 구축 때 커미셔닝 업체와 납품 업체 관리</td></tr>
-      <tr><td>안전 관리</td><td>산업안전기사, Pro-3M 위험성평가와 MSDS 관리, 전기안전공사 안전진단 대응</td></tr>
-      <tr><td>AutoCAD 도면 활용과 해석</td><td>As-built 도면을 현장과 대조해 직접 수정·개정, 증설·타공 전 간섭 검토, 냉각·배관 계통도와 단선도 해석</td></tr>
-      <tr><td>인증심사 대응</td><td>통신재난관리 의무대상 수검, ISMS-P 물리 보안 대응, 통신·기계설비 법정 점검, 기계설비 성능점검 인허가</td></tr>
-      <tr><td>신축 초기 운영, 프리쿨링과 액체냉각</td><td>카카오 안산 오픈 초기 투입, D2C 수냉식 서버룸 구축·커미셔닝과 운영, GPU 신규 상면 커미셔닝</td></tr>
-      <tr><td>설비 증설·개선, RFP 작성</td><td>공조기 인버터 개선 RFP(원인 → 요구사항 → 입찰·준공·정산), 냉동기 무중단 교체, D2C 수냉식 서버룸 구축 참여</td></tr>
-    </table>
-  </section>
-
   <section class="cols">
     <div>
       <h2>자격</h2>
       <table>
-        <tr><td>기계설비유지관리자 고급</td><td class="d">2023.12</td></tr>
-        <tr><td>정보통신 유지관리자 중급 (정보통신기술자 경력수첩)</td><td class="d">2026.10</td></tr>
         <tr><td>건축설비기사</td><td class="d">2023.12</td></tr>
         <tr><td>산업안전기사</td><td class="d">2024.12</td></tr>
-        <tr><td>기계설계산업기사</td><td class="d">2019.11</td></tr>
+        <tr><td>기계설비유지관리자 고급</td><td class="d">2023.12</td></tr>
+        <tr><td>정보통신 유지관리자 중급 (정보통신기술자 경력수첩)</td><td class="d">2026.10</td></tr>
+        <tr><td>기계설계산업기사</td><td class="d">2016.11</td></tr>
+        <tr><td>사무자동화산업기사</td><td class="d">2026.09</td></tr>
         <tr><td>전기기사 필기 합격 (2027.01 최종 취득 예정)</td><td class="d">2026.05</td></tr>
       </table>
     </div>
@@ -414,12 +409,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <table>
         <tr><td>한국폴리텍I대학 전기공학 학사</td><td class="d">2021.02</td></tr>
         <tr><td>동아방송예술대학교 방송기술 전문학사</td><td class="d">2016.02</td></tr>
-        <tr><td>포항이동고등학교</td><td class="d">2011.02</td></tr>
       </table>
+      <h2 style="margin-top:26px">근무</h2>
+      <p class="text">경기도 화성(동탄)에 살고 있습니다. 상암 근무와 비상 출동이 가능합니다.</p>
     </div>
   </section>
 
-  <section>
+  <section class="opt2">
     <h2>교육 이수</h2>
     <table>
       <tr><td><h3>AI 데이터센터 고밀도 랙 대응을 위한 냉각 기술 실무 교육</h3>
@@ -432,20 +428,13 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </table>
   </section>
 
-  <section>
-    <h2>요즘 공부하는 것과 AI 활용</h2>
-    <p class="text">D2C 수냉식 설비를 운영하면서 액체냉각을 더 깊게 보고 있습니다. 정보통신산업진흥원과 과학기술정보통신부 자료로 AI 데이터센터 수요와 재난관리 기준의 흐름을 보고, Schneider·Vertiv 기술 백서와 OCP·ASHRAE 가이드로 기술을 봅니다. 이것을 «데이터센터 한 채를 짓는 순서»(수전 → UPS·발전기 → 냉동기·프리쿨링 → 공조 → 수냉 → 자동제어 → 커미셔닝 → 운영 문서)로 묶어 저만의 책으로 정리하고 있습니다. 전기기사는 필기에 합격했고 2027년 1월 최종 취득 예정입니다.</p>
-    <p class="text" style="margin-top:10px">업무에는 Claude, Gemini API를 연동한 Python 데스크톱 앱과 웹앱을 직접 기획하고 만들어 매일 씁니다. 기술문서 정리, PDF와 OCR 처리, 일정과 업무 기록, 학습 도구까지 필요한 기능을 혼자 기획하고 만들어 운영하고 있습니다.</p>
-    <p class="text" style="margin-top:10px">개방형 프로토콜과 오픈소스를 활용해 설비 데이터를 모아 분석하고, AI 기반 제어 보조와 자동화 도구를 직접 구축할 수 있습니다.</p>
-    <p class="stack-line"><span>Python</span><span>Claude API</span><span>Gemini API</span><span>PySide6 데스크톱 앱</span><span>웹앱</span><span>GitHub</span></p>
+  <section class="opt2">
+    <h2>AI 도구 활용</h2>
+    <p class="text">Claude, Gemini API를 연동한 Python 데스크톱 앱과 웹앱을 직접 기획하고 만들어 매일 씁니다. 기술문서 정리, PDF와 OCR 처리, 일정과 업무 기록까지 필요한 기능을 혼자 만들어 운영하고 있습니다. 설비 운전 데이터를 모아 비교하고 보고서 초안을 만드는 데도 쓰고 있습니다.</p>
+    <p class="stack-line"><span>Python</span><span>Claude API</span><span>Gemini API</span><span>웹앱</span><span>AutoCAD</span><span>MS Office</span><span>한글</span></p>
   </section>
 
-  <section>
-    <h2>근무지</h2>
-    <p class="text">포항에서 이동초, 이동중, 이동고를 나왔고 친가와 외가가 모두 포항에 있습니다. 지금은 경기도 화성(동탄)에 살고 있으며, 가족과 함께 포항으로 이주할 계획입니다. 현장 상주와 비상 출동이 가능합니다.</p>
-  </section>
-
-  <footer><span>조준원</span><span>2026년 11월 기준</span></footer>
+  <footer><span>조준원</span><span>2026년 12월 기준</span></footer>
 </main>
 <dialog class="cert-dlg" id="certDlg" aria-label="수료증">
   <div class="bar"><span id="certCap">수료증</span><button type="button" id="certClose">닫기 ✕</button></div>
